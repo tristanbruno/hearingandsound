@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hearing & Sound Science – Interactive Worksheet (Première EURO SVT)</title>
+
+  <style>
+    :root{
+      --bg1:#071426;
+      --bg2:#0b2b45;
+      --card:#ffffff;
+      --ink:#0b1020;
+      --accent:#1f3a5f;
+      --soft:#eef3fa;
+      --soft2:#e0e8f3;
+      --muted:#5a6785;
+      --ok:#0b6b2c;
+      --bad:#b00020;
+      --border: rgba(31,58,95,0.16);
+      --shadow: 0 10px 28px rgba(0,0,0,0.28);
+      --radius: 14px;
+    }
+
+    body{
+      margin:0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(180deg, var(--bg1), var(--bg2));
+      color:#fff;
+      line-height:1.6;
+    }
+
+    header{
+      padding: 22px 16px;
+      text-align:center;
+      background: radial-gradient(circle at top, #1f3a5f, #071426);
+    }
+
+    header h1{ margin:0 0 6px 0; font-size:1.95rem; }
+    header p{ margin:6px auto; max-width: 980px; opacity:0.92; }
+
+    main{
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .pill{
+      display:inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.12);
+      color:#fff;
+      font-weight:600;
+      font-size:0.9rem;
+      margin-right: 6px;
+    }
+
+    .nav{
+      display:flex;
+      gap:10px;
+      justify-content:center;
+      flex-wrap:wrap;
+      margin: 6px 0 16px 0;
+    }
+
+    button{
+      padding: 12px 18px;
+      background: var(--accent);
+      color:#fff;
+      border:0;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor:pointer;
+    }
+    button:hover{ filter: brightness(0.95); }
+    button:disabled{ opacity:0.55; cursor:not-allowed; }
+
+    .smallBtn{
+      padding: 10px 14px;
+      font-size: 14px;
+      border-radius: 10px;
+    }
+
+    .card{
+      background: var(--card);
+      color: var(--ink);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    h2, h3{
+      color: var(--accent);
+      margin-top:0;
+    }
+
+    .hint{
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-top: 6px;
+    }
+
+    .docBox{
+      background: #f7f9fe;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .docMeta{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+      margin-bottom: 10px;
+    }
+
+    .tag{
+      display:inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--soft);
+      color: var(--accent);
+      font-weight:700;
+      font-size:0.85rem;
+      white-space:nowrap;
+    }
+
+    /* Stepper */
+    .step{
+      display:none;
+      border: 1px solid rgba(31,58,95,0.16);
+      border-radius: 12px;
+      padding: 14px;
+      background: #f7f9fe;
+      margin-top: 12px;
+    }
+    .step.active{ display:block; }
+
+    .stepHeader{
+      display:flex;
+      justify-content:space-between;
+      align-items:baseline;
+      gap:10px;
+      margin-bottom: 8px;
+    }
+
+    label{
+      font-weight: 650;
+      display:block;
+      margin-top: 12px;
+    }
+
+    textarea{
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #cfd6e6;
+      font-size: 15px;
+      resize: vertical;
+    }
+
+    .counter{
+      display:flex;
+      justify-content:flex-end;
+      margin-top: 6px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .counter.good{ color: var(--ok); font-weight: 700; }
+    .counter.bad{ color: var(--bad); font-weight: 700; }
+
+    .feedback{
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      display:none;
+    }
+
+    .answers{
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--soft2);
+      border-left: 5px solid var(--accent);
+      display:none;
+    }
+
+    .row{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 12px;
+      align-items:center;
+    }
+
+    /* Video wrapper */
+    .videoWrap{
+      position:relative;
+      padding-top:56.25%;
+      border-radius: 12px;
+      overflow:hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .videoWrap iframe{
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      border:0;
+    }
+
+    /* Crossword */
+    .cwWrap{
+      display:flex;
+      gap: 16px;
+      flex-wrap:wrap;
+      align-items:flex-start;
+    }
+    .cwGrid{
+      display:grid;
+      gap: 4px;
+      background: rgba(31,58,95,0.18);
+      padding: 10px;
+      border-radius: 12px;
+    }
+    .cwCell{
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #ffffff;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      border: 1px solid rgba(31,58,95,0.18);
+    }
+    .cwCell.block{
+      background: rgba(31,58,95,0.35);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .cwCell input{
+      width:100%;
+      height:100%;
+      border:0;
+      outline:none;
+      text-align:center;
+      text-transform: uppercase;
+      font-weight: 800;
+      font-size: 16px;
+      background: transparent;
+      color: var(--accent);
+    }
+    .cwNum{
+      position:absolute;
+      top:4px; left:6px;
+      font-size: 10px;
+      font-weight: 800;
+      color: rgba(31,58,95,0.75);
+      user-select:none;
+    }
+    .cwPanel{
+      flex: 1;
+      min-width: 320px;
+    }
+    .clues{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .clueBox{
+      background:#f7f9fe;
+      border:1px solid rgba(31,58,95,0.16);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .clueBox h3{
+      margin:0 0 6px 0;
+      font-size: 1.05rem;
+    }
+    .clueItem{
+      margin: 6px 0;
+      color: #18223b;
+    }
+    .cwMsg{
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--soft);
+      display:none;
+    }
+
+    .footerNote{
+      text-align:center;
+      color: rgba(255,255,255,0.78);
+      font-size: 0.92rem;
+      padding: 10px 0 18px 0;
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <h1>🔊 Hearing & Sound Science</h1>
+  <p>
+    <span class="pill">Class</span> Première EURO SVT
+    <span class="pill">Chapter</span> HEARING AND SOUND SCIENCE
+  </p>
+  <p style="max-width:980px;">
+    <span class="pill">Goal</span> Understand how sound becomes a nerve signal, and use scientific vocabulary accurately.
+  </p>
+</header>
+
+<main>
+  <div class="nav">
+    <button type="button" onclick="showPage('doc')">Lesson – Document + Questions</button>
+    <button type="button" onclick="showPage('video')">Video</button>
+    <button type="button" onclick="showPage('crossword')">Crossword</button>
+  </div>
+
+  <!-- PAGE: DOC + QUESTIONS -->
+  <section id="page-doc">
+    <div class="card">
+      <h2>Document</h2>
+      <p class="hint">
+        Read the document carefully. Then answer the questions <strong>one by one</strong>.
+        <strong>Minimum: 15 words</strong> (no maximum) + <strong>key vocabulary</strong>. No “charabia”.
+      </p>
+
+      <div class="docBox">
+        <div class="docMeta">
+          <span class="tag">Teacher handout</span>
+          <span class="tag">Scientific English</span>
+          <span class="tag">Hearing pathway</span>
+        </div>
+
+        <p>
+          <strong>How do we hear?</strong> Sound is a vibration that travels through a medium (air, water, or solids) as a
+          <em>sound wave</em>. When a sound wave reaches the ear, the <strong>pinna</strong> helps collect it and funnels it into the
+          <strong>ear canal</strong>. The wave makes the <strong>eardrum (tympanic membrane)</strong> vibrate.
+          These vibrations are transmitted and amplified by three tiny bones called the <strong>ossicles</strong>
+          (<strong>malleus</strong>, <strong>incus</strong>, <strong>stapes</strong>).
+        </p>
+        <p>
+          Next, the stapes pushes on the oval window and transfers the vibration into the fluid inside the <strong>cochlea</strong>.
+          In the cochlea, specialised <strong>hair cells</strong> bend with the movement of the fluid and convert mechanical vibrations
+          into an <strong>electrical signal</strong>. This signal travels along the <strong>auditory nerve</strong> to the brain, where it is interpreted
+          as sound. Sound intensity is linked to the wave’s <strong>amplitude</strong> (often measured in decibels), while pitch is linked to
+          <strong>frequency</strong> (measured in hertz).
+        </p>
+        <p>
+          Finally, the ear also helps with <strong>balance</strong>. The <strong>semicircular canals</strong> detect head movements thanks to a fluid that moves
+          tiny sensory hairs. The <strong>Eustachian tube</strong> connects the middle ear to the throat and helps balance air pressure on both sides of the eardrum.
+        </p>
+
+        <p class="hint" style="margin-bottom:0;">
+          Tip: In your answers, use precise vocabulary (eardrum, ossicles, cochlea, hair cells, frequency, amplitude…).
+        </p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Questions (step by step)</h2>
+
+      <!-- Step 1 -->
+      <div class="step active" id="step-q1">
+        <div class="stepHeader">
+          <div><span class="tag">Question 1/5</span></div>
+          <div class="hint" style="margin:0;">Minimum: 15 words (no maximum)</div>
+        </div>
+        <label>1) Describe the pathway of sound from the pinna to the brain (main steps).</label>
+        <textarea id="q1" rows="5" placeholder="Write in full sentences..."></textarea>
+        <div class="counter" id="c_q1">Words: 0/15</div>
+
+        <div class="row">
+          <button type="button" onclick="submitOne('q1')">Submit Q1</button>
+          <button type="button" class="smallBtn" id="next_q1" onclick="goNext('q1')" style="display:none;">Next</button>
+        </div>
+
+        <div class="feedback" id="fb_q1"></div>
+        <div class="answers" id="ans_q1">
+          <h3>Correction (Q1)</h3>
+          <p>
+            Sound waves are collected by the pinna and travel through the ear canal to the eardrum, which vibrates.
+            The ossicles (malleus, incus, stapes) transmit/amplify the vibration to the oval window. In the cochlea,
+            fluid movement bends hair cells that convert vibrations into electrical signals, sent via the auditory nerve
+            to the brain.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 2 -->
+      <div class="step" id="step-q2">
+        <div class="stepHeader">
+          <div><span class="tag">Question 2/5</span></div>
+          <div class="hint" style="margin:0;">Minimum: 15 words (no maximum)</div>
+        </div>
+        <label>2) Explain the role of the ossicles. Why are they important?</label>
+        <textarea id="q2" rows="4" placeholder="Use scientific vocabulary..."></textarea>
+        <div class="counter" id="c_q2">Words: 0/15</div>
+
+        <div class="row">
+          <button type="button" onclick="submitOne('q2')">Submit Q2</button>
+          <button type="button" class="smallBtn" id="next_q2" onclick="goNext('q2')" style="display:none;">Next</button>
+        </div>
+
+        <div class="feedback" id="fb_q2"></div>
+        <div class="answers" id="ans_q2">
+          <h3>Correction (Q2)</h3>
+          <p>
+            The ossicles transmit vibrations from the eardrum to the oval window and help amplify them.
+            This improves sound transmission into the cochlea’s fluid, making hearing more efficient.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 3 -->
+      <div class="step" id="step-q3">
+        <div class="stepHeader">
+          <div><span class="tag">Question 3/5</span></div>
+          <div class="hint" style="margin:0;">Minimum: 15 words (no maximum)</div>
+        </div>
+        <label>3) How do hair cells transform vibrations into a signal the brain can understand?</label>
+        <textarea id="q3" rows="4" placeholder="Mention mechanical → electrical conversion..."></textarea>
+        <div class="counter" id="c_q3">Words: 0/15</div>
+
+        <div class="row">
+          <button type="button" onclick="submitOne('q3')">Submit Q3</button>
+          <button type="button" class="smallBtn" id="next_q3" onclick="goNext('q3')" style="display:none;">Next</button>
+        </div>
+
+        <div class="feedback" id="fb_q3"></div>
+        <div class="answers" id="ans_q3">
+          <h3>Correction (Q3)</h3>
+          <p>
+            In the cochlea, fluid movement bends hair cells. This mechanical bending triggers electrical activity
+            (a nerve signal). The signal travels along the auditory nerve to the brain, where it is interpreted as sound.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 4 -->
+      <div class="step" id="step-q4">
+        <div class="stepHeader">
+          <div><span class="tag">Question 4/5</span></div>
+          <div class="hint" style="margin:0;">Minimum: 15 words (no maximum)</div>
+        </div>
+        <label>4) Distinguish frequency and amplitude. Link each one to pitch or loudness.</label>
+        <textarea id="q4" rows="4" placeholder="Use: frequency (Hz), amplitude, decibels..."></textarea>
+        <div class="counter" id="c_q4">Words: 0/15</div>
+
+        <div class="row">
+          <button type="button" onclick="submitOne('q4')">Submit Q4</button>
+          <button type="button" class="smallBtn" id="next_q4" onclick="goNext('q4')" style="display:none;">Next</button>
+        </div>
+
+        <div class="feedback" id="fb_q4"></div>
+        <div class="answers" id="ans_q4">
+          <h3>Correction (Q4)</h3>
+          <p>
+            Frequency (Hz) is linked to pitch: higher frequency means a higher pitch. Amplitude is linked to loudness:
+            greater amplitude usually means a louder sound, often measured in decibels.
+          </p>
+        </div>
+      </div>
+
+      <!-- Step 5 -->
+      <div class="step" id="step-q5">
+        <div class="stepHeader">
+          <div><span class="tag">Question 5/5</span></div>
+          <div class="hint" style="margin:0;">Minimum: 15 words (no maximum)</div>
+        </div>
+        <label>5) Explain two roles of the ear that are not strictly “hearing”.</label>
+        <textarea id="q5" rows="4" placeholder="Hint: balance, pressure equalisation..."></textarea>
+        <div class="counter" id="c_q5">Words: 0/15</div>
+
+        <div class="row">
+          <button type="button" onclick="submitOne('q5')">Submit Q5</button>
+          <button type="button" class="smallBtn" id="next_q5" onclick="finishLesson()" style="display:none;">Finish</button>
+        </div>
+
+        <div class="feedback" id="fb_q5"></div>
+        <div class="answers" id="ans_q5">
+          <h3>Correction (Q5)</h3>
+          <p>
+            The ear helps with balance thanks to the semicircular canals, which detect head movements.
+            It also equalises air pressure through the Eustachian tube, keeping pressure balanced around the eardrum.
+          </p>
+        </div>
+      </div>
+
+      <div class="card" id="doneCard" style="display:none;">
+        <h2>Lesson completed ✅</h2>
+        <p><strong>Write the summary in your copybook.</strong></p>
+
+        <h3>Summary / Course</h3>
+        <p id="summaryText" class="hint" style="opacity:1; color:#111;"></p>
+
+        <div class="row">
+          <button type="button" class="smallBtn" onclick="showPage('crossword')">Go to Crossword</button>
+          <button type="button" class="smallBtn" onclick="showPage('video')">Back to Video</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- PAGE: VIDEO -->
+  <section id="page-video" style="display:none;">
+    <div class="card">
+      <h2>Video</h2>
+      <p class="hint">Watch the video. Then you can return to the document questions or do the crossword.</p>
+      <div class="videoWrap">
+        <iframe
+          src="https://www.youtube.com/embed/RiVx5Lih_44"
+          title="How the Ears Work"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen>
+        </iframe>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick check (optional)</h2>
+      <p class="hint">Not graded. Use it to revise key terms before the crossword.</p>
+      <ul style="margin:0;">
+        <li>Can you name the three main parts of the ear?</li>
+        <li>What does the cochlea do?</li>
+        <li>What is the difference between frequency and amplitude?</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PAGE: CROSSWORD -->
+  <section id="page-crossword" style="display:none;">
+    <div class="card">
+      <h2>Crossword – Key vocabulary</h2>
+      <p class="hint">
+        Fill in the crossword with scientific vocabulary from the lesson.
+        Use CAPITAL letters (or not: it will auto-format).
+      </p>
+
+      <div class="cwWrap">
+        <div>
+          <div class="cwGrid" id="cwGrid"></div>
+
+          <div class="row">
+            <button type="button" class="smallBtn" onclick="checkCrossword()">Check</button>
+            <button type="button" class="smallBtn" onclick="revealCrossword()">Reveal</button>
+            <button type="button" class="smallBtn" onclick="clearCrossword()">Clear</button>
+          </div>
+          <div class="cwMsg" id="cwMsg"></div>
+        </div>
+
+        <div class="cwPanel">
+          <div class="clues">
+            <div class="clueBox">
+              <h3>Across</h3>
+              <div id="cluesAcross"></div>
+            </div>
+            <div class="clueBox">
+              <h3>Down</h3>
+              <div id="cluesDown"></div>
+            </div>
+            <div class="clueBox">
+              <h3>Tip</h3>
+              <div class="hint" style="margin:0;">
+                The crossword uses the same vocabulary as the document: pinna, eardrum, cochlea, ossicles, auditory nerve,
+                frequency, amplitude, semicircular canals, Eustachian tube.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="footerNote">Première EURO SVT – Hearing and Sound Science – interactive worksheet</div>
+</main>
+
+<script>
+/* -------------------------
+   NAV
+--------------------------*/
+function showPage(which){
+  const pages = ["doc","video","crossword"];
+  pages.forEach(p=>{
+    const el = document.getElementById("page-" + p);
+    if (el) el.style.display = (p===which ? "block" : "none");
+  });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* -------------------------
+   GATE: min 15 words + anti-charabia + keywords
+--------------------------*/
+const MIN_WORDS = 15;
+
+function norm(s){ return (s||"").toLowerCase().trim(); }
+
+function wordsCount(text){
+  const t = norm(text);
+  if (!t) return 0;
+  return t.split(/\s+/).filter(Boolean).length;
+}
+
+function countMatches(text, keywords){
+  const t = norm(text);
+  return keywords.reduce((acc,k)=> acc + (t.includes(k) ? 1 : 0), 0);
+}
+
+function isSpam(text){
+  const raw = (text||"").trim();
+  if (raw.length < 10) return true;
+
+  const t = raw.toLowerCase().replace(/[\s\W_]+/g,"");
+  if (t.length < 10) return true;
+
+  // long run of same char
+  let run = 1;
+  for (let i=1;i<t.length;i++){
+    if (t[i]===t[i-1]) { run++; if (run>=9) return true; }
+    else run = 1;
+  }
+
+  // ababab pattern
+  if (t.length>=14){
+    const a=t[0], b=t[1];
+    if (a && b){
+      let ok=true;
+      for (let i=0;i<t.length;i++){
+        if (t[i] !== (i%2===0 ? a : b)) { ok=false; break; }
+      }
+      if (ok) return true;
+    }
+  }
+
+  // low unique ratio
+  const uniq = new Set(t.split(""));
+  const ratio = uniq.size / t.length;
+  if (ratio < 0.16) return true;
+
+  return false;
+}
+
+const gateRules = {
+  q1: { minWords: MIN_WORDS, keywordsAnyMin: { list: ["pinna","ear canal","eardrum","ossicles","cochlea","hair cells","auditory nerve","brain"], n: 3 } },
+  q2: { minWords: MIN_WORDS, keywordsAnyMin: { list: ["ossicles","malleus","incus","stapes","vibration","amplify","oval window"], n: 2 } },
+  q3: { minWords: MIN_WORDS, keywordsAnyMin: { list: ["cochlea","hair cells","fluid","electrical signal","auditory nerve"], n: 2 } },
+  q4: { minWords: MIN_WORDS, keywordsAnyMin: { list: ["frequency","hertz","pitch","amplitude","decibels","loud"], n: 2 } },
+  q5: { minWords: MIN_WORDS, keywordsAnyMin: { list: ["balance","semicircular","canals","eustachian","pressure"], n: 2 } }
+};
+
+function passesGate(fieldId, value){
+  const v = (value||"").trim();
+  const r = gateRules[fieldId] || {};
+
+  if (isSpam(v)) {
+    return { ok:false, reason:"Your answer looks like random letters/repetition. Write full sentences." };
+  }
+
+  const wc = wordsCount(v);
+  if (r.minWords && wc < r.minWords){
+    return { ok:false, reason:`Write at least ${r.minWords} words (no maximum).` };
+  }
+
+  if (r.keywordsAnyMin){
+    const hits = countMatches(v, r.keywordsAnyMin.list);
+    if (hits < r.keywordsAnyMin.n){
+      return { ok:false, reason:"Add key scientific vocabulary from the document (specific terms)." };
+    }
+  }
+
+  return { ok:true, reason:"" };
+}
+
+/* -------------------------
+   Soft grading (only to decide whether we show correction)
+--------------------------*/
+function hasAny(text, list){
+  const t = norm(text);
+  return list.some(k => t.includes(k));
+}
+
+function gradeAnswer(fieldId, value){
+  const t = norm(value);
+  let score = 0;
+  let target = 0;
+
+  if (fieldId === "q1"){
+    target = 3;
+    if (hasAny(t, ["pinna","ear canal"])) score++;
+    if (hasAny(t, ["eardrum","ossicles"])) score++;
+    if (hasAny(t, ["cochlea","hair cells","auditory nerve","brain"])) score++;
+  }
+  if (fieldId === "q2"){
+    target = 2;
+    if (hasAny(t, ["ossicles","malleus","incus","stapes"])) score++;
+    if (hasAny(t, ["transmit","amplify","vibration","oval window"])) score++;
+  }
+  if (fieldId === "q3"){
+    target = 2;
+    if (hasAny(t, ["hair cells","bend","fluid"])) score++;
+    if (hasAny(t, ["electrical signal","nerve signal","auditory nerve"])) score++;
+  }
+  if (fieldId === "q4"){
+    target = 2;
+    if (hasAny(t, ["frequency","hertz","pitch"])) score++;
+    if (hasAny(t, ["amplitude","decibel","loud"])) score++;
+  }
+  if (fieldId === "q5"){
+    target = 2;
+    if (hasAny(t, ["balance","semicircular"])) score++;
+    if (hasAny(t, ["eustachian","pressure"])) score++;
+  }
+
+  const correct = (score >= target);
+  return {
+    correct,
+    note: correct
+      ? "✅ OK. Wait for correction with the class."
+      : "⚠️ Not fully correct / incomplete. Read the correction below, then improve your answer in your copybook."
+  };
+}
+
+/* -------------------------
+   Stepper logic
+--------------------------*/
+const stepOrder = ["q1","q2","q3","q4","q5"];
+
+function setActiveStep(id){
+  stepOrder.forEach(q=>{
+    const el = document.getElementById("step-" + q);
+    if (el) el.classList.toggle("active", q===id);
+  });
+  window.scrollTo({top: 0, behavior:"smooth"});
+}
+
+function showCorrection(fieldId, show){
+  const ans = document.getElementById("ans_" + fieldId);
+  if (ans) ans.style.display = show ? "block" : "none";
+}
+
+function showNext(fieldId, show){
+  const btn = document.getElementById("next_" + fieldId);
+  if (btn) btn.style.display = show ? "inline-block" : "none";
+}
+
+function submitOne(fieldId){
+  const el = document.getElementById(fieldId);
+  const fb = document.getElementById("fb_" + fieldId);
+  if (!el || !fb) return;
+
+  const value = el.value.trim();
+  fb.style.display = "block";
+  showCorrection(fieldId, false);
+
+  // Gate: blocks access if not ok
+  const gate = passesGate(fieldId, value);
+  if (!gate.ok){
+    fb.textContent = "Not yet. " + gate.reason;
+    showNext(fieldId, false);
+    return;
+  }
+
+  // If gate ok => allow next
+  const g = gradeAnswer(fieldId, value);
+  fb.textContent = g.note;
+  showNext(fieldId, true);
+
+  // Show correction only if soft grading says "not correct"
+  if (!g.correct){
+    showCorrection(fieldId, true);
+  }
+}
+
+function goNext(fieldId){
+  const idx = stepOrder.indexOf(fieldId);
+  if (idx >= 0 && idx < stepOrder.length - 1){
+    setActiveStep(stepOrder[idx+1]);
+  }
+}
+
+function finishLesson(){
+  document.getElementById("doneCard").style.display = "block";
+
+  const summary =
+    "Sound is a vibration that travels as a wave. The pinna collects sound and directs it through the ear canal to the eardrum. " +
+    "The eardrum vibrates and the ossicles (malleus, incus, stapes) transmit and amplify these vibrations to the oval window. " +
+    "In the cochlea, fluid movement bends hair cells, converting mechanical vibrations into an electrical signal that travels through the auditory nerve to the brain. " +
+    "Frequency (Hz) mainly relates to pitch, while amplitude relates to loudness (often measured in decibels). " +
+    "The ear also contributes to balance via the semicircular canals and to pressure equalisation via the Eustachian tube.";
+
+  document.getElementById("summaryText").textContent = summary;
+  window.scrollTo({ top: document.body.scrollHeight, behavior:"smooth" });
+}
+
+/* -------------------------
+   Counters
+--------------------------*/
+const counterMap = [
+  { id:"q1", counter:"c_q1" },
+  { id:"q2", counter:"c_q2" },
+  { id:"q3", counter:"c_q3" },
+  { id:"q4", counter:"c_q4" },
+  { id:"q5", counter:"c_q5" }
+];
+
+function updateCounter(fieldId){
+  const cfg = counterMap.find(x=>x.id===fieldId);
+  if(!cfg) return;
+  const el = document.getElementById(cfg.id);
+  const c  = document.getElementById(cfg.counter);
+  if(!el||!c) return;
+
+  const wc = wordsCount(el.value);
+  c.textContent = `Words: ${wc}/${MIN_WORDS}`;
+  c.classList.remove("bad","good");
+  if (el.value.trim().length===0) return;
+
+  if (isSpam(el.value) || wc < MIN_WORDS) c.classList.add("bad");
+  else c.classList.add("good");
+}
+
+function attachCounters(){
+  counterMap.forEach(cfg=>{
+    const el = document.getElementById(cfg.id);
+    if(!el) return;
+    el.addEventListener("input", ()=>updateCounter(cfg.id));
+    el.addEventListener("blur",  ()=>updateCounter(cfg.id));
+    updateCounter(cfg.id);
+  });
+}
+
+/* -------------------------
+   CROSSWORD
+   - We build a simple fixed grid with answers.
+   - Numbering + clues are auto-generated.
+--------------------------*/
+
+// 13x13 grid: '#' = block, letters = solution
+// Theme words: PINNA, EARCANAL, EARD RUM, OSSICLES, COCHLEA, HAIRCELLS, AUDITORY, FREQUENCY, AMPLITUDE, EUSTACHIAN, STAPES
+const CW = {
+  size: 13,
+  grid: [
+    "###FREQUENCY##",
+    "###R###U######",
+    "###E###S######",
+    "###Q###T######",
+    "###U###A######",
+    "###E###C######",
+    "AMPLITUDE#####",
+    "###C###H######",
+    "PINNA#COCHLEA##",
+    "###N###I######",
+    "EARCANAL#S#####",
+    "EARD RUM#S#####",
+    "###L###TAPES##"
+  ],
+  // Clues keyed by the first cell of each word after numbering
+  clues: {
+    across: {
+      // numbering will map positions to numbers; we match by answer text for reliability
+      "FREQUENCY": "Number of wave cycles per second (Hz); linked to pitch.",
+      "AMPLITUDE": "Size of the vibration; linked to loudness (often in dB).",
+      "PINNA": "Visible outer ear flap that helps collect sound.",
+      "COCHLEA": "Snail-shaped inner-ear structure that converts vibrations into signals.",
+      "EARCANAL": "Tube that carries sound waves to the eardrum.",
+      "EARD RUM": "Tympanic membrane that vibrates when sound waves arrive.",
+      "STAPES": "Smallest ossicle; pushes on the oval window."
+    },
+    down: {
+      "EUSTACHIAN": "Tube that equalises air pressure in the middle ear.",
+      "AUDITORY": "Relating to hearing; the nerve carries sound information to the brain.",
+      "HAIRCELLS": "Sensory cells in the cochlea that turn vibration into electrical signals.",
+      "OSSICLES": "Three tiny bones (malleus, incus, stapes) that transmit vibrations."
+    }
+  }
+};
+
+// Normalize grid row length and treat spaces as blanks with letter positions
+function cwCharAt(r,c){
+  const row = CW.grid[r] || "";
+  return row[c] || "#";
+}
+function isBlock(ch){ return ch === "#"; }
+function isLetter(ch){ return !isBlock(ch); }
+
+function buildCrossword(){
+  const gridEl = document.getElementById("cwGrid");
+  gridEl.style.gridTemplateColumns = `repeat(${CW.size}, 34px)`;
+
+  // Create cells
+  gridEl.innerHTML = "";
+  const cells = [];
+  for (let r=0;r<CW.size;r++){
+    for (let c=0;c<CW.size;c++){
+      const ch = cwCharAt(r,c);
+      const cell = document.createElement("div");
+      cell.className = "cwCell" + (isBlock(ch) ? " block" : "");
+      cell.dataset.r = r;
+      cell.dataset.c = c;
+
+      if (!isBlock(ch)){
+        const input = document.createElement("input");
+        input.maxLength = 1;
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        input.addEventListener("input", (e)=>{
+          e.target.value = (e.target.value || "").toUpperCase().replace(/[^A-Z]/g,"");
+        });
+        cell.appendChild(input);
+      }
+      gridEl.appendChild(cell);
+      cells.push(cell);
+    }
+  }
+
+  // Numbering: start of across or down word
+  const nums = new Map(); // key "r,c" => number
+  let n = 1;
+
+  function cellIsLetter(r,c){
+    if (r<0||c<0||r>=CW.size||c>=CW.size) return false;
+    return isLetter(cwCharAt(r,c));
+  }
+
+  for (let r=0;r<CW.size;r++){
+    for (let c=0;c<CW.size;c++){
+      if (!cellIsLetter(r,c)) continue;
+
+      const startAcross = (!cellIsLetter(r, c-1) && cellIsLetter(r, c+1));
+      const startDown   = (!cellIsLetter(r-1, c) && cellIsLetter(r+1, c));
+
+      if (startAcross || startDown){
+        nums.set(`${r},${c}`, n);
+        const cell = gridEl.querySelector(`.cwCell[data-r="${r}"][data-c="${c}"]`);
+        const num = document.createElement("div");
+        num.className = "cwNum";
+        num.textContent = n;
+        cell.appendChild(num);
+        n++;
+      }
+    }
+  }
+
+  // Extract across/down word list with positions + answers
+  const across = [];
+  const down = [];
+
+  // Across
+  for (let r=0;r<CW.size;r++){
+    let c=0;
+    while(c<CW.size){
+      if (cellIsLetter(r,c) && !cellIsLetter(r,c-1)){
+        // start word
+        let cc=c;
+        let answer="";
+        const startKey = `${r},${c}`;
+        const number = nums.get(startKey) || null;
+        while(cc<CW.size && cellIsLetter(r,cc)){
+          answer += cwCharAt(r,cc);
+          cc++;
+        }
+        // Keep only length >= 2
+        if (answer.replace(/#/g,"").length >= 2){
+          across.push({ number, r, c, answer });
+        }
+        c=cc;
+      } else c++;
+    }
+  }
+
+  // Down
+  for (let c=0;c<CW.size;c++){
+    let r=0;
+    while(r<CW.size){
+      if (cellIsLetter(r,c) && !cellIsLetter(r-1,c)){
+        let rr=r;
+        let answer="";
+        const startKey = `${r},${c}`;
+        const number = nums.get(startKey) || null;
+        while(rr<CW.size && cellIsLetter(rr,c)){
+          answer += cwCharAt(rr,c);
+          rr++;
+        }
+        if (answer.replace(/#/g,"").length >= 2){
+          down.push({ number, r, c, answer });
+        }
+        r=rr;
+      } else r++;
+    }
+  }
+
+  // Build clue lists, matching by answer string (with spaces kept)
+  const acrossEl = document.getElementById("cluesAcross");
+  const downEl = document.getElementById("cluesDown");
+  acrossEl.innerHTML = "";
+  downEl.innerHTML = "";
+
+  function addClue(container, item, clueText){
+    const div = document.createElement("div");
+    div.className = "clueItem";
+    div.textContent = `${item.number}. ${clueText} (${item.answer.length})`;
+    container.appendChild(div);
+  }
+
+  // We map answers to clue keys (exact match), otherwise fallback generic clue
+  across
+    .filter(x=>x.number!==null)
+    .sort((a,b)=>a.number-b.number)
+    .forEach(item=>{
+      const clue = CW.clues.across[item.answer] || "Key vocabulary from the lesson.";
+      addClue(acrossEl, item, clue);
+    });
+
+  down
+    .filter(x=>x.number!==null)
+    .sort((a,b)=>a.number-b.number)
+    .forEach(item=>{
+      const clue = CW.clues.down[item.answer] || "Key vocabulary from the lesson.";
+      addClue(downEl, item, clue);
+    });
+
+  // Save extracted words for checking
+  window.__CW_WORDS__ = { across, down };
+}
+
+function checkCrossword(){
+  const msg = document.getElementById("cwMsg");
+  const gridEl = document.getElementById("cwGrid");
+  const inputs = gridEl.querySelectorAll("input");
+
+  let total = 0;
+  let correct = 0;
+
+  inputs.forEach(inp=>{
+    const cell = inp.parentElement;
+    const r = Number(cell.dataset.r);
+    const c = Number(cell.dataset.c);
+    const sol = cwCharAt(r,c);
+
+    // ' ' in solution means a letter cell but no letter (we treat as space separator inside a phrase)
+    // In this crossword, we used "EARD RUM" with a space. That space is still a letter cell.
+    // Solution char at that position is ' ' so we won't count/check it; we auto-fill it visually.
+    if (sol === " "){
+      inp.value = "";
+      inp.disabled = true;
+      cell.style.background = "rgba(31,58,95,0.12)";
+      return;
+    }
+
+    total++;
+    const v = (inp.value||"").toUpperCase();
+    if (v === sol){
+      correct++;
+      cell.style.outline = "2px solid rgba(11,107,44,0.55)";
+    } else {
+      cell.style.outline = "2px solid rgba(176,0,32,0.45)";
+    }
+  });
+
+  msg.style.display = "block";
+  msg.textContent = `Score: ${correct}/${total}. ${correct===total ? "Perfect ✅" : "Keep going."}`;
+}
+
+function revealCrossword(){
+  const gridEl = document.getElementById("cwGrid");
+  const inputs = gridEl.querySelectorAll("input");
+  inputs.forEach(inp=>{
+    const cell = inp.parentElement;
+    const r = Number(cell.dataset.r);
+    const c = Number(cell.dataset.c);
+    const sol = cwCharAt(r,c);
+
+    if (sol === " "){
+      inp.value = "";
+      inp.disabled = true;
+      cell.style.background = "rgba(31,58,95,0.12)";
+      return;
+    }
+    inp.value = sol;
+  });
+  checkCrossword();
+}
+
+function clearCrossword(){
+  const msg = document.getElementById("cwMsg");
+  msg.style.display = "none";
+  msg.textContent = "";
+
+  const gridEl = document.getElementById("cwGrid");
+  const inputs = gridEl.querySelectorAll("input");
+  inputs.forEach(inp=>{
+    inp.disabled = false;
+    inp.value = "";
+    inp.parentElement.style.outline = "none";
+    inp.parentElement.style.background = "#ffffff";
+  });
+}
+
+/* -------------------------
+   INIT
+--------------------------*/
+attachCounters();
+buildCrossword();
+</script>
+</body>
+</html>
